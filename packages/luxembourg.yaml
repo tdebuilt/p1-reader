@@ -1,0 +1,8 @@
+# Luxembourg (Smarty): telegrams are encrypted with a key the grid operator gives you.
+# Put it in secrets.yaml as dsmr_decryption_key (32 hex characters) and add this package:
+#   packages:
+#     luxembourg: github://tdebuilt/p1-reader/packages/luxembourg.yaml@main
+# The key is compiled in, so Luxembourg needs a device adopted in your own ESPHome.
+
+dsmr:
+  decryption_key: !secret dsmr_decryption_key

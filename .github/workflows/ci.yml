@@ -1,0 +1,38 @@
+name: Compile
+
+# Compiles every variant, including the Thread one that has no pre-built firmware,
+# with throwaway credentials. Release builds come from build.yml.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: ${{ matrix.config }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - p1-reader-h2-thread.yaml
+          - p1-reader-c3-wifi.yaml
+          - tests/luxembourg.yaml
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7.0.1
+      - name: Throwaway secrets
+        run: cp tests/secrets.yaml secrets.yaml
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install ESPHome
+        run: pip install esphome==2026.11.1
+      - name: Compile
+        run: esphome compile ${{ matrix.config }}

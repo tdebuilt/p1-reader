@@ -1,0 +1,39 @@
+# P1 Reader, ESP32-H2 SuperMini over Thread.
+#
+# Thread credentials are compiled in (ESPHome requires them at build time), so there is no
+# pre-built firmware for this variant: compile it in your own ESPHome, with the active dataset
+# of your Thread network in secrets.yaml:
+#   thread_tlv: "0e08..."   # Home Assistant > Settings > Thread, or `ot-ctl dataset active -x`
+#
+# Powered by the P1 port: the 802.15.4 radio stays well below the 250 mA the port provides.
+
+substitutions:
+  rx_pin: GPIO22
+
+packages:
+  core: !include packages/core.yaml
+
+esp32:
+  variant: esp32h2
+  board: esp32-h2-devkitm-1
+  framework:
+    type: esp-idf
+
+network:
+  enable_ipv6: true
+
+openthread:
+  # Mains powered: route for the rest of the mesh.
+  device_type: FTD
+  tlv: !secret thread_tlv
+
+text_sensor:
+  - platform: openthread_info
+    role:
+      name: Thread role
+      entity_category: diagnostic
+      update_interval: 60s
+    channel:
+      name: Thread channel
+      entity_category: diagnostic
+      update_interval: 60s

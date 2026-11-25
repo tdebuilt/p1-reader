@@ -1,0 +1,29 @@
+# Pre-built firmware for the ESP32-C3 variant, flashed from the install page.
+# Adds what a device needs before adoption: Wi-Fi provisioning and updates from GitHub releases.
+
+packages:
+  core: !include p1-reader-c3-wifi.yaml
+
+esphome:
+  project:
+    name: tdebuilt.p1-reader
+    version: dev  # Replaced by the release version in the GitHub workflow
+
+dashboard_import:
+  package_import_url: github://tdebuilt/p1-reader/p1-reader-c3-wifi.yaml@main
+
+# Wi-Fi provisioning over Bluetooth LE and over USB serial (Improv).
+esp32_improv:
+  authorizer: none
+
+improv_serial:
+
+http_request:
+
+ota:
+  - platform: http_request
+
+update:
+  - platform: http_request
+    name: Firmware
+    source: https://tdebuilt.github.io/p1-reader/firmware/p1-reader.manifest.json

@@ -1,0 +1,143 @@
+# Shared part of every P1 Reader variant: P1 port, DSMR parsing, entities and diagnostics.
+# A variant file sets the board, the network (Thread or Wi-Fi) and the RX pin, then includes this file.
+
+substitutions:
+  name: p1-reader
+  friendly_name: P1 Reader
+  # GPIO wired to P1 pin 5 (data), with a 1 kOhm pull-up to 3.3 V. Set by the variant file.
+  rx_pin: GPIO20
+  # States of the "Active tariff" entity. Belgium: tariff 1 is day ("normal"), tariff 2 is night
+  # ("low"). The Netherlands: tariff 1 is "low" (dal), tariff 2 is "normal".
+  tariff_1_label: tariff 1
+  tariff_2_label: tariff 2
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.11.0
+
+logger:
+  level: INFO
+
+api:
+
+ota:
+  - platform: esphome
+    id: ota_esphome
+
+uart:
+  id: uart_p1
+  baud_rate: 115200
+  rx_pin:
+    number: ${rx_pin}
+    # P1 data is open collector and inverted: the ESP32 UART inverts it back, no transistor needed.
+    inverted: true
+  rx_buffer_size: 1700
+
+dsmr:
+  id: dsmr_p1
+  uart_id: uart_p1
+  # Belgian telegrams carry 13 months of peak demand history.
+  max_telegram_length: 2400
+
+sensor:
+  - platform: dsmr
+    # Power
+    power_delivered:
+      name: Power consumed
+    power_returned:
+      name: Power produced
+    power_delivered_l1:
+      name: Power consumed phase L1
+    power_delivered_l2:
+      name: Power consumed phase L2
+    power_delivered_l3:
+      name: Power consumed phase L3
+    power_returned_l1:
+      name: Power produced phase L1
+    power_returned_l2:
+      name: Power produced phase L2
+    power_returned_l3:
+      name: Power produced phase L3
+    # Energy: tariffs (Belgium, the Netherlands) and single register (Luxembourg)
+    energy_delivered_tariff1:
+      name: Energy consumed tariff 1
+    energy_delivered_tariff2:
+      name: Energy consumed tariff 2
+    energy_returned_tariff1:
+      name: Energy produced tariff 1
+    energy_returned_tariff2:
+      name: Energy produced tariff 2
+    energy_delivered_lux:
+      name: Energy consumed (Luxembourg)
+    energy_returned_lux:
+      name: Energy produced (Luxembourg)
+    # Grid
+    voltage_l1:
+      name: Voltage phase L1
+    voltage_l2:
+      name: Voltage phase L2
+    voltage_l3:
+      name: Voltage phase L3
+    current_l1:
+      name: Current phase L1
+    current_l2:
+      name: Current phase L2
+    current_l3:
+      name: Current phase L3
+    electricity_failures:
+      name: Power failures
+    electricity_long_failures:
+      name: Long power failures
+    # Belgium: limiter, fuse supervision and capacity tariff
+    electricity_threshold:
+      name: Maximum power per phase
+    current_fuse_l1:
+      name: Maximum current per phase
+    active_energy_import_current_average_demand:
+      name: Current average demand
+    active_energy_import_maximum_demand_running_month:
+      name: Maximum demand current month
+    # Gas meter on the M-Bus (the Netherlands, Belgium)
+    gas_delivered:
+      name: Gas consumed
+    gas_delivered_be:
+      name: Gas consumed (Belgium)
+
+  - platform: uptime
+    name: Uptime
+    entity_category: diagnostic
+
+text_sensor:
+  - platform: dsmr
+    timestamp:
+      name: Timestamp
+    electricity_tariff:
+      id: tariff_raw
+      internal: true
+      on_value:
+        - text_sensor.template.publish:
+            id: tariff_active
+            state: !lambda |-
+              if (x == "0001") return std::string("${tariff_1_label}");
+              if (x == "0002") return std::string("${tariff_2_label}");
+              return x;
+    identification:
+      name: DSMR identification
+      entity_category: diagnostic
+    p1_version:
+      name: DSMR version
+      entity_category: diagnostic
+    p1_version_be:
+      name: DSMR version (Belgium)
+      entity_category: diagnostic
+
+  - platform: template
+    id: tariff_active
+    name: Active tariff
+    update_interval: never
+
+  - platform: version
+    name: ESPHome version
+    hide_timestamp: true
+    entity_category: diagnostic

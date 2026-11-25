@@ -1,0 +1,4 @@
+# CI only: the Wi-Fi variant with the Luxembourg package.
+packages:
+  device: !include ../p1-reader-c3-wifi.yaml
+  luxembourg: !include ../packages/luxembourg.yaml

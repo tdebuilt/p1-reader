@@ -1,0 +1,32 @@
+# P1 Reader, ESP32-C3 SuperMini over Wi-Fi.
+#
+# This is the configuration a device adopts in the ESPHome dashboard. The pre-built firmware
+# (p1-reader-c3-wifi.factory.yaml) adds Wi-Fi provisioning and updates from GitHub releases.
+
+substitutions:
+  rx_pin: GPIO20
+
+packages:
+  core: !include packages/core.yaml
+
+esphome:
+  # One firmware for every device: the MAC suffix keeps names unique.
+  name_add_mac_suffix: true
+
+esp32:
+  variant: esp32c3
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+wifi:
+  # Fallback access point to give the Wi-Fi credentials.
+  ap:
+
+captive_portal:
+
+sensor:
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    entity_category: diagnostic
+    update_interval: 60s

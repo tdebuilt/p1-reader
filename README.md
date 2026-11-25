@@ -1,0 +1,125 @@
+# P1 Reader
+
+[Français](README.fr.md)
+
+P1 Reader reads a Benelux smart meter through its P1 port and sends the readings to Home Assistant
+with ESPHome. It runs on a bare ESP32 board powered by the meter itself: one cable, no power supply.
+
+Two variants:
+
+| | ESP32-H2 SuperMini, Thread | ESP32-C3 SuperMini, Wi-Fi |
+|---|---|---|
+| Network | Thread, through your border router | Wi-Fi |
+| Install | Compile in your own ESPHome | Install page, or compile in your own ESPHome |
+| Updates | From your ESPHome dashboard | From GitHub releases (Home Assistant update entity), or your dashboard |
+| Power | P1 port | P1 port |
+
+Thread has no pre-built firmware: ESPHome compiles the Thread network credentials into the firmware.
+
+**Status**: not yet tested on a real meter. Tests planned on a Sagemcom Siconia XT211 (ORES,
+Belgium), for both variants. Gas, the Netherlands and Luxembourg follow the ESPHome `dsmr`
+component and the SlimmeLezer, but no one has tested them with this project yet.
+
+## What you need
+
+- An **ESP32-H2 SuperMini** (Thread) or an **ESP32-C3 SuperMini** (Wi-Fi).
+- An **RJ12 6P6C cable** (all six wires), cut at one end.
+- A **1 kΩ resistor**.
+- For Thread: a Thread border router known to Home Assistant (OpenThread Border Router add-on,
+  SkyConnect, a Matter hub, ...).
+- An active P1 port. In Belgium, ask your grid operator to open it (Fluvius, ORES, RESA, ...).
+
+## Wiring
+
+RJ12 plug seen from the front, latch down, pin 1 on the left.
+
+| P1 pin | Signal | To the board |
+|---|---|---|
+| 1 | +5 V (250 mA max) | 5V, and to P1 pin 2 |
+| 2 | Data request | P1 pin 1: the meter only sends while it is high |
+| 3 | Data ground | GND |
+| 4 | Not connected | |
+| 5 | Data (open collector, inverted) | RX pin, with the 1 kΩ resistor to **3V3** (never to 5V) |
+| 6 | Power ground | GND |
+
+RX pin: **GPIO22** on the ESP32-H2, **GPIO20** on the ESP32-C3. The UART inverts the signal: no
+transistor needed. Avoid strapping and USB pins (H2: 2, 3, 8, 9, 15-21, 25-27; C3: 2, 8, 9, 18, 19).
+
+Flash the board over USB first, with the P1 cable unplugged.
+
+## Install
+
+### ESP32-H2, Thread
+
+1. Add the active dataset of your Thread network to the `secrets.yaml` of your ESPHome:
+   `thread_tlv: "0e08..."`. Home Assistant shows it under Settings > Thread; on an OpenThread
+   border router, `ot-ctl dataset active -x` prints it.
+2. Create a device with this configuration, then install it over USB:
+
+```yaml
+substitutions:
+  name: p1-reader
+  friendly_name: P1 Reader
+  tariff_1_label: normal  # Belgium; the Netherlands: low
+  tariff_2_label: low     # Belgium; the Netherlands: normal
+
+packages:
+  p1_reader: github://tdebuilt/p1-reader/p1-reader-h2-thread.yaml@main
+
+api:
+  encryption:
+    key: !secret p1_reader_api_key
+```
+
+The board joins the Thread network as a router, and Home Assistant discovers it.
+
+### ESP32-C3, Wi-Fi
+
+Open the [install page](https://tdebuilt.github.io/p1-reader/) in Chrome or Edge, flash the board,
+then give it your Wi-Fi over USB or Bluetooth. Home Assistant discovers it; adopt it in ESPHome if
+you want to change the configuration.
+
+## Entities
+
+| Group | Entities |
+|---|---|
+| Power | Consumed, produced, per phase L1 to L3 |
+| Energy | Consumed and produced per tariff (BE, NL), single register (LU) |
+| Grid | Voltage and current per phase, power failures, long power failures |
+| Belgium | Current average demand, maximum demand of the month (capacity tariff), maximum power and current per phase |
+| Gas | Gas consumed (NL), gas consumed (BE) |
+| Other | Active tariff, timestamp |
+| Diagnostic | Uptime, ESPHome version, DSMR identification and version, Thread role and channel (H2), Wi-Fi signal (C3) |
+
+An entity your meter does not send stays unknown: disable it in Home Assistant.
+
+**Active tariff** shows `tariff 1` or `tariff 2` unless you set `tariff_1_label` and
+`tariff_2_label`. Tariff 1 is the day tariff in Belgium and the low tariff in the Netherlands.
+
+## Luxembourg
+
+Smarty meters encrypt their telegrams. Put the key from your grid operator in `secrets.yaml`
+(`dsmr_decryption_key`, 32 hex characters) and add the package to your device:
+
+```yaml
+packages:
+  p1_reader: github://tdebuilt/p1-reader/p1-reader-c3-wifi.yaml@main
+  luxembourg: github://tdebuilt/p1-reader/packages/luxembourg.yaml@main
+```
+
+## Troubleshooting
+
+- **No reading**: check that P1 pin 2 is tied to pin 1, and the pull-up goes to 3V3.
+- **Telegrams fail to parse**: look at the raw telegram in the device logs. Add
+  `logger: {logs: {dsmr: VERY_VERBOSE}}` to your configuration for a short while.
+- **Restarts** (Uptime drops): the board draws more than the P1 port gives. Power it from USB
+  and leave P1 pin 1 unconnected to the board (keep pins 1 and 2 bridged).
+
+## Credits
+
+Built on the ESPHome [`dsmr`](https://esphome.io/components/sensor/dsmr/) component, and informed by
+the [SlimmeLezer](https://github.com/zuidwijk/slimmelezer) configurations.
+
+## License
+
+MIT
