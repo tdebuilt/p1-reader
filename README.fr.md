@@ -33,9 +33,9 @@ Belgique), pour les deux variantes. Le gaz, les Pays-Bas et le Luxembourg suiven
 
 ## Câblage
 
-| ESP32-H2 SuperMini (Thread) | ESP32-C3 SuperMini (Wi-Fi) |
-|---|---|
-| ![Câblage de l'ESP32-H2](docs/wiring-h2.svg) | ![Câblage de l'ESP32-C3](docs/wiring-c3.svg) |
+![Câblage de l'ESP32-H2 SuperMini](docs/wiring-h2.svg)
+
+![Câblage de l'ESP32-C3 SuperMini](docs/wiring-c3.svg)
 
 Avant de souder, repérez la broche 1 au multimètre, câble branché au compteur : +5 V entre la
 broche 1 (pointe rouge) et la broche 6 (pointe noire). Les deux fils extérieurs sont les broches 1
@@ -50,8 +50,8 @@ et 6.
 | 5 | Données (collecteur ouvert, inversées) | Broche RX, avec la résistance de 1 kΩ vers le **3V3** (jamais le 5V) |
 | 6 | Masse de l'alimentation | GND |
 
-Les données vont sur la broche marquée **RX** des deux SuperMini : GPIO23 sur l'ESP32-H2, GPIO20
-sur l'ESP32-C3. L'UART inverse le signal : pas de transistor.
+Les données vont sur la pastille marquée **RX** sur l'ESP32-H2 (GPIO23), et **20** sur l'ESP32-C3
+(GPIO20). Chaque carte n'a qu'une pastille GND : les broches 3 et 6 du P1 y vont toutes les deux. L'UART inverse le signal : pas de transistor.
 
 Flasher d'abord la carte en USB, câble P1 débranché.
 

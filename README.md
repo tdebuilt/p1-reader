@@ -31,9 +31,9 @@ component and the SlimmeLezer, but no one has tested them with this project yet.
 
 ## Wiring
 
-| ESP32-H2 SuperMini (Thread) | ESP32-C3 SuperMini (Wi-Fi) |
-|---|---|
-| ![Wiring of the ESP32-H2](docs/wiring-h2.svg) | ![Wiring of the ESP32-C3](docs/wiring-c3.svg) |
+![Wiring of the ESP32-H2 SuperMini](docs/wiring-h2.svg)
+
+![Wiring of the ESP32-C3 SuperMini](docs/wiring-c3.svg)
 
 Before soldering, find pin 1 with a multimeter on the cable plugged into the meter: +5 V between
 pin 1 (red probe) and pin 6 (black probe). The two outer wires are pins 1 and 6.
@@ -47,8 +47,8 @@ pin 1 (red probe) and pin 6 (black probe). The two outer wires are pins 1 and 6.
 | 5 | Data (open collector, inverted) | RX pin, with the 1 kΩ resistor to **3V3** (never to 5V) |
 | 6 | Power ground | GND |
 
-Data goes to the pin labelled **RX** on both SuperMini boards: GPIO23 on the ESP32-H2, GPIO20 on
-the ESP32-C3. The UART inverts the signal: no transistor needed.
+Data goes to the pad labelled **RX** on the ESP32-H2 (GPIO23), and **20** on the ESP32-C3 (GPIO20).
+Each board has a single GND pad: P1 pins 3 and 6 both go to it. The UART inverts the signal: no transistor needed.
 
 Flash the board over USB first, with the P1 cable unplugged.
 

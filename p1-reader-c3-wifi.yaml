@@ -4,7 +4,7 @@
 # (p1-reader-c3-wifi.factory.yaml) adds Wi-Fi provisioning and updates from GitHub releases.
 
 substitutions:
-  rx_pin: GPIO20  # labelled RX on the SuperMini
+  rx_pin: GPIO20  # labelled 20 on the SuperMini
 
 packages:
   core: !include packages/core.yaml
