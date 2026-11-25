@@ -30,7 +30,7 @@
 <circle cx='540' cy='256' r='9' fill='#ef6c00' stroke='#212121' stroke-width='1.5'/>
 <text x='560' y='262' font-size='16' font-weight='bold'>3V3</text>
 <circle cx='540' cy='298' r='9' fill='#2e7d32' stroke='#212121' stroke-width='1.5'/>
-<text x='560' y='304' font-size='16' font-weight='bold'>GPIO20</text>
+<text x='560' y='304' font-size='16' font-weight='bold'>RX (GPIO20)</text>
 <circle cx='540' cy='340' r='9' fill='#212121' stroke='#212121' stroke-width='1.5'/>
 <text x='560' y='346' font-size='16' font-weight='bold'>GND</text>
 <path d='M269 130 H531' stroke='#d32f2f' stroke-width='4' fill='none'/>

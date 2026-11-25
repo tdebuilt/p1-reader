@@ -50,9 +50,8 @@ et 6.
 | 5 | Données (collecteur ouvert, inversées) | Broche RX, avec la résistance de 1 kΩ vers le **3V3** (jamais le 5V) |
 | 6 | Masse de l'alimentation | GND |
 
-Broche RX : **GPIO22** sur l'ESP32-H2, **GPIO20** sur l'ESP32-C3. L'UART inverse le signal : pas
-de transistor. Éviter les broches de démarrage et d'USB (H2 : 2, 3, 8, 9, 15-21, 25-27 ; C3 : 2, 8,
-9, 18, 19).
+Les données vont sur la broche marquée **RX** des deux SuperMini : GPIO23 sur l'ESP32-H2, GPIO20
+sur l'ESP32-C3. L'UART inverse le signal : pas de transistor.
 
 Flasher d'abord la carte en USB, câble P1 débranché.
 

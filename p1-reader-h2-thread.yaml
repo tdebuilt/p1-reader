@@ -8,7 +8,7 @@
 # Powered by the P1 port: the 802.15.4 radio stays well below the 250 mA the port provides.
 
 substitutions:
-  rx_pin: GPIO22
+  rx_pin: GPIO23  # labelled RX on the SuperMini
 
 packages:
   core: !include packages/core.yaml

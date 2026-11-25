@@ -47,8 +47,8 @@ pin 1 (red probe) and pin 6 (black probe). The two outer wires are pins 1 and 6.
 | 5 | Data (open collector, inverted) | RX pin, with the 1 kΩ resistor to **3V3** (never to 5V) |
 | 6 | Power ground | GND |
 
-RX pin: **GPIO22** on the ESP32-H2, **GPIO20** on the ESP32-C3. The UART inverts the signal: no
-transistor needed. Avoid strapping and USB pins (H2: 2, 3, 8, 9, 15-21, 25-27; C3: 2, 8, 9, 18, 19).
+Data goes to the pin labelled **RX** on both SuperMini boards: GPIO23 on the ESP32-H2, GPIO20 on
+the ESP32-C3. The UART inverts the signal: no transistor needed.
 
 Flash the board over USB first, with the P1 cable unplugged.
 
