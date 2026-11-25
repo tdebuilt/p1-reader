@@ -47,7 +47,7 @@ et 6.
 | 2 | Demande de données | Broche 1 du P1 : le compteur n'envoie que tant qu'elle est haute |
 | 3 | Masse des données | GND |
 | 4 | Non connectée | |
-| 5 | Données (collecteur ouvert, inversées) | Broche RX, avec la résistance de 1 kΩ vers le **3V3** (jamais le 5V) |
+| 5 | Données (collecteur ouvert, inversées) | Pastille de données (RX ou 20), avec la résistance de 1 kΩ vers le **3V3** (jamais le 5V) |
 | 6 | Masse de l'alimentation | GND |
 
 Les données vont sur la pastille marquée **RX** sur l'ESP32-H2 (GPIO23), et **20** sur l'ESP32-C3

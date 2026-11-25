@@ -44,7 +44,7 @@ pin 1 (red probe) and pin 6 (black probe). The two outer wires are pins 1 and 6.
 | 2 | Data request | P1 pin 1: the meter only sends while it is high |
 | 3 | Data ground | GND |
 | 4 | Not connected | |
-| 5 | Data (open collector, inverted) | RX pin, with the 1 kΩ resistor to **3V3** (never to 5V) |
+| 5 | Data (open collector, inverted) | Data pad (RX or 20), with the 1 kΩ resistor to **3V3** (never to 5V) |
 | 6 | Power ground | GND |
 
 Data goes to the pad labelled **RX** on the ESP32-H2 (GPIO23), and **20** on the ESP32-C3 (GPIO20).
