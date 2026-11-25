@@ -23,6 +23,7 @@ jobs:
           - p1-reader-h2-thread.yaml
           - p1-reader-c3-wifi.yaml
           - tests/luxembourg.yaml
+          - tests/h2-update.yaml
     steps:
       - name: Check out
         uses: actions/checkout@v7.0.1

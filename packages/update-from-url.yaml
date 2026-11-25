@@ -1,0 +1,36 @@
+# Optional: updates pulled from a manifest URL, offered by a Home Assistant update entity.
+#
+# Every variant already takes updates pushed from an ESPHome dashboard (add-on or standalone).
+# This package adds the second way, for a Thread device whose ESPHome is not linked to Home
+# Assistant: build the firmware yourself, publish it with tools/publish.py on a web server of your
+# LAN, and the device downloads it when you press Install.
+#
+# The firmware carries your Thread credentials and API key: serve it on your LAN only, never on a
+# public server. The Wi-Fi pre-built firmware does not need this package: it updates from GitHub.
+#
+#   substitutions:
+#     update_manifest_url: http://192.168.1.10:8080/p1-reader/p1-reader.manifest.json
+#   packages:
+#     update: github://tdebuilt/p1-reader/packages/update-from-url.yaml@main
+#
+# A Thread device reaches an IPv4 server through the NAT64 of its border router, or an IPv6
+# address of your LAN directly.
+
+substitutions:
+  # Set by tools/build.sh for each build; the update entity offers any manifest version that differs.
+  firmware_version: dev
+
+esphome:
+  project:
+    name: tdebuilt.p1-reader
+    version: ${firmware_version}
+
+http_request:
+
+ota:
+  - platform: http_request
+
+update:
+  - platform: http_request
+    name: Firmware
+    source: ${update_manifest_url}

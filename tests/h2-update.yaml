@@ -1,0 +1,7 @@
+# CI only: the Thread variant with updates from a manifest URL.
+substitutions:
+  update_manifest_url: http://192.0.2.10/p1-reader/p1-reader.manifest.json
+
+packages:
+  device: !include ../p1-reader-h2-thread.yaml
+  update: !include ../packages/update-from-url.yaml

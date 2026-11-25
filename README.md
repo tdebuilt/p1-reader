@@ -79,6 +79,42 @@ Open the [install page](https://tdebuilt.github.io/p1-reader/) in Chrome or Edge
 then give it your Wi-Fi over USB or Bluetooth. Home Assistant discovers it; adopt it in ESPHome if
 you want to change the configuration.
 
+## Updates
+
+Every variant takes updates pushed from an ESPHome dashboard. How Home Assistant offers them
+depends on where your ESPHome runs:
+
+| | ESPHome add-on in Home Assistant | ESPHome outside Home Assistant (container, other host) |
+|---|---|---|
+| Install button in Home Assistant | Yes: the ESPHome integration creates a Firmware update entity, Install compiles and pushes | Only with `packages/update-from-url.yaml`: your ESPHome builds, `tools/build.sh` publishes on a web server of your LAN, Install makes the device download it |
+| Push from the dashboard | Yes | Yes |
+| Add to the configuration | Nothing | The package and `update_manifest_url` |
+
+Never use the package with the add-on: Home Assistant would show two Firmware update entities.
+The Wi-Fi pre-built firmware updates from GitHub releases on its own.
+
+### Updates from your own web server
+
+```yaml
+substitutions:
+  update_manifest_url: http://192.168.1.10:8080/p1-reader/p1-reader.manifest.json
+
+packages:
+  p1_reader: github://tdebuilt/p1-reader/p1-reader-h2-thread.yaml@main
+  update: github://tdebuilt/p1-reader/packages/update-from-url.yaml@main
+```
+
+Then, for each new version, from the folder of your ESPHome configurations:
+
+```sh
+tools/build.sh p1-reader.yaml /var/www/p1-reader
+```
+
+`build.sh` compiles with the build time as version, copies the OTA image and writes the
+manifest last; `tools/publish.py` does the publishing step alone. The firmware carries your
+Thread credentials and API key: serve it on your LAN only. A Thread device reaches an IPv4
+server through the NAT64 of its border router, or an IPv6 address of your LAN directly.
+
 ## Entities
 
 | Group | Entities |
