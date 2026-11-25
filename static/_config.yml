@@ -1,3 +1,4 @@
+# Derived from esphome/esphome-project-template, Apache-2.0 (LICENSES/Apache-2.0.txt); modified.
 title: P1 Reader
 description: Read a Benelux smart meter (P1 port) with ESPHome, over Thread or Wi-Fi
 theme: jekyll-theme-slate

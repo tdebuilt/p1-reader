@@ -1,3 +1,4 @@
+# Derived from esphome/esphome-project-template, Apache-2.0 (LICENSES/Apache-2.0.txt); modified.
 name: Build
 
 on:

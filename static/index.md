@@ -1,3 +1,4 @@
+<!-- Derived from esphome/esphome-project-template, Apache-2.0 (LICENSES/Apache-2.0.txt); modified. -->
 # P1 Reader
 
 Read a Benelux smart meter through its P1 port with an ESP32-C3 SuperMini, powered by the meter,

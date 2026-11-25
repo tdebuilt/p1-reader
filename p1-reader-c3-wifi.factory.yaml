@@ -1,3 +1,4 @@
+# Derived from esphome/esphome-project-template, Apache-2.0 (LICENSES/Apache-2.0.txt); modified.
 # Pre-built firmware for the ESP32-C3 variant, flashed from the install page.
 # Adds what a device needs before adoption: Wi-Fi provisioning and updates from GitHub releases.
 

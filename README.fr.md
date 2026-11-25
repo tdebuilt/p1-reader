@@ -136,4 +136,8 @@ nourri des configurations de la [SlimmeLezer](https://github.com/zuidwijk/slimme
 
 ## Licence
 
-MIT
+MIT ([LICENSE](LICENSE)). Les workflows GitHub, les réglages de release et de lint, la
+configuration du firmware tout prêt et la page d'installation dérivent de
+[esphome/esphome-project-template](https://github.com/esphome/esphome-project-template) et restent
+sous Apache-2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)) ; chacun de ces fichiers le dit
+en première ligne.

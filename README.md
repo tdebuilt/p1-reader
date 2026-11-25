@@ -130,4 +130,8 @@ the [SlimmeLezer](https://github.com/zuidwijk/slimmelezer) configurations.
 
 ## License
 
-MIT
+MIT ([LICENSE](LICENSE)). The GitHub workflows, the release and lint settings, the factory
+configuration and the install page derive from
+[esphome/esphome-project-template](https://github.com/esphome/esphome-project-template) and stay
+under Apache-2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)); each of these files says so
+in its first line.
