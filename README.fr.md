@@ -33,7 +33,13 @@ Belgique), pour les deux variantes. Le gaz, les Pays-Bas et le Luxembourg suiven
 
 ## Câblage
 
-Fiche RJ12 vue de face, languette en bas, broche 1 à gauche.
+| ESP32-H2 SuperMini (Thread) | ESP32-C3 SuperMini (Wi-Fi) |
+|---|---|
+| ![Câblage de l'ESP32-H2](docs/wiring-h2.svg) | ![Câblage de l'ESP32-C3](docs/wiring-c3.svg) |
+
+Avant de souder, repérez la broche 1 au multimètre, câble branché au compteur : +5 V entre la
+broche 1 (pointe rouge) et la broche 6 (pointe noire). Les deux fils extérieurs sont les broches 1
+et 6.
 
 | Broche P1 | Signal | Vers la carte |
 |---|---|---|

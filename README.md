@@ -31,7 +31,12 @@ component and the SlimmeLezer, but no one has tested them with this project yet.
 
 ## Wiring
 
-RJ12 plug seen from the front, latch down, pin 1 on the left.
+| ESP32-H2 SuperMini (Thread) | ESP32-C3 SuperMini (Wi-Fi) |
+|---|---|
+| ![Wiring of the ESP32-H2](docs/wiring-h2.svg) | ![Wiring of the ESP32-C3](docs/wiring-c3.svg) |
+
+Before soldering, find pin 1 with a multimeter on the cable plugged into the meter: +5 V between
+pin 1 (red probe) and pin 6 (black probe). The two outer wires are pins 1 and 6.
 
 | P1 pin | Signal | To the board |
 |---|---|---|
