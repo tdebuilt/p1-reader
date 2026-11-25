@@ -84,39 +84,11 @@ dans ESPHome si vous voulez changer sa configuration.
 
 ## Mises à jour
 
-Toutes les variantes acceptent les mises à jour poussées depuis un tableau de bord ESPHome. La
-façon dont Home Assistant les propose dépend de l'endroit où tourne votre ESPHome :
-
-| | Add-on ESPHome dans Home Assistant | ESPHome hors de Home Assistant (conteneur, autre machine) |
-|---|---|---|
-| Bouton Installer dans Home Assistant | Oui : l'intégration ESPHome crée une entité de mise à jour Firmware, Installer compile et pousse | Seulement avec `packages/update-from-url.yaml` : votre ESPHome compile, `tools/build.sh` publie sur un serveur web de votre LAN, Installer fait télécharger l'appareil |
-| Poussée depuis le tableau de bord | Oui | Oui |
-| À ajouter à la configuration | Rien | Le paquet et `update_manifest_url` |
-
-N'utilisez jamais le paquet avec l'add-on : Home Assistant afficherait deux entités Firmware.
-Le firmware Wi-Fi tout prêt se met à jour seul depuis les releases GitHub.
-
-### Mises à jour depuis votre serveur web
-
-```yaml
-substitutions:
-  update_manifest_url: http://192.168.1.10:8080/p1-reader/p1-reader.manifest.json
-
-packages:
-  p1_reader: github://tdebuilt/p1-reader/p1-reader-h2-thread.yaml@main
-  update: github://tdebuilt/p1-reader/packages/update-from-url.yaml@main
-```
-
-Puis, à chaque nouvelle version, depuis le dossier de vos configurations ESPHome :
-
-```sh
-tools/build.sh p1-reader.yaml /var/www/p1-reader
-```
-
-`build.sh` compile avec l'heure du build comme version, copie l'image OTA et écrit le manifeste
-en dernier ; `tools/publish.py` fait la publication seule. Le firmware contient vos identifiants
-Thread et votre clé API : servez-le dans votre LAN seulement. Un appareil Thread joint un serveur
-IPv4 par le NAT64 de son border router, ou une adresse IPv6 de votre LAN directement.
+| Votre installation | Comment mettre à jour |
+|---|---|
+| Add-on ESPHome dans Home Assistant | Bouton Installer de l'entité de mise à jour Firmware dans Home Assistant |
+| ESPHome hors de Home Assistant (conteneur, autre machine) | Dans votre tableau de bord ESPHome : Install > Wirelessly, ou Update all |
+| Firmware Wi-Fi tout prêt, sans ESPHome | Bouton Installer dans Home Assistant, depuis les releases GitHub |
 
 ## Entités
 
