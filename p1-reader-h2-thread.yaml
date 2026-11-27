@@ -26,6 +26,10 @@ openthread:
   # Mains powered: route for the rest of the mesh.
   device_type: FTD
   tlv: !secret thread_tlv
+  # Keep false: the dataset compiled in is only used on the first boot, then the board keeps the
+  # one stored in flash. A network key rotation pushed over the mesh (pending dataset) therefore
+  # survives reboots and OTA updates, with no USB reflash. True would bring back the old dataset.
+  force_dataset: false
 
 text_sensor:
   - platform: openthread_info
