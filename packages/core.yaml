@@ -78,7 +78,7 @@ sensor:
       name: Power produced phase L3
       filters:
         - throttle_average: ${publish_interval}
-    # Energy: tariffs (Belgium, the Netherlands). Luxembourg: packages/luxembourg.yaml
+    # Energy: tariffs (Belgium, the Netherlands) and single register (Luxembourg)
     energy_delivered_tariff1:
       name: Energy consumed tariff 1
     energy_delivered_tariff2:
@@ -87,6 +87,14 @@ sensor:
       name: Energy produced tariff 1
     energy_returned_tariff2:
       name: Energy produced tariff 2
+    # The dsmr component takes a single sensor block: the Luxembourg registers stay here,
+    # disabled by default, and are enabled in Home Assistant by Smarty users.
+    energy_delivered_lux:
+      name: Energy consumed (Luxembourg)
+      disabled_by_default: true
+    energy_returned_lux:
+      name: Energy produced (Luxembourg)
+      disabled_by_default: true
     # Grid
     voltage_l1:
       name: Voltage phase L1

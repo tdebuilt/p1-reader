@@ -100,7 +100,7 @@ dans ESPHome si vous voulez changer sa configuration.
 | Groupe | Entités |
 |---|---|
 | Puissance | Consommée, produite, par phase L1 à L3 |
-| Énergie | Consommée et produite par tarif (BE, NL) ; registre unique avec le paquet Luxembourg |
+| Énergie | Consommée et produite par tarif (BE, NL), registre unique (LU) |
 | Réseau | Tension et intensité par phase, coupures, coupures longues |
 | Belgique | Demande moyenne actuelle, demande maximale du mois (tarif capacitaire), puissance et intensité maximales par phase |
 | Gaz | Gaz consommé (NL), gaz consommé (BE) |
@@ -113,7 +113,7 @@ sont publiés à chaque changement.
 
 Désactivées par défaut, car beaucoup de compteurs ne les envoient pas : coupures, coupures longues,
 puissance et intensité maximales par phase (le limiteur : inconnues quand le compteur n'annonce pas de
-limite), et la version DSMR néerlandaise. Activez-les dans Home Assistant si votre compteur les envoie.
+limite), la version DSMR néerlandaise et les registres d'énergie luxembourgeois. Activez-les dans Home Assistant si votre compteur les envoie.
 Toute autre entité que votre compteur n'envoie pas reste inconnue : désactivez-la dans Home Assistant.
 
 **Tarif actif** affiche `tariff 1` ou `tariff 2` tant que `tariff_1_label` et `tariff_2_label` ne
@@ -130,6 +130,8 @@ packages:
   p1_reader: github://tdebuilt/p1-reader/p1-reader-c3-wifi.yaml@main
   luxembourg: github://tdebuilt/p1-reader/packages/luxembourg.yaml@main
 ```
+
+Activez ensuite les deux entités d'énergie luxembourgeoises dans Home Assistant : elles sont désactivées par défaut.
 
 ## Dépannage
 

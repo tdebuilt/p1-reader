@@ -97,7 +97,7 @@ you want to change the configuration.
 | Group | Entities |
 |---|---|
 | Power | Consumed, produced, per phase L1 to L3 |
-| Energy | Consumed and produced per tariff (BE, NL); single register with the Luxembourg package |
+| Energy | Consumed and produced per tariff (BE, NL), single register (LU) |
 | Grid | Voltage and current per phase, power failures, long power failures |
 | Belgium | Current average demand, maximum demand of the month (capacity tariff), maximum power and current per phase |
 | Gas | Gas consumed (NL), gas consumed (BE) |
@@ -108,8 +108,8 @@ Power, voltage, current and average demand are averaged over 10 seconds (`publis
 the Home Assistant database is not written every second. Energy registers are published as they change.
 
 Disabled by default, because many meters do not send them: power failures, long power failures,
-maximum power and current per phase (the limiter: unknown when the meter reports no limit), and the
-Dutch DSMR version. Enable them in Home Assistant if your meter sends them. Any other entity your
+maximum power and current per phase (the limiter: unknown when the meter reports no limit), the
+Dutch DSMR version, and the Luxembourg energy registers. Enable them in Home Assistant if your meter sends them. Any other entity your
 meter does not send stays unknown: disable it in Home Assistant.
 
 **Active tariff** shows `tariff 1` or `tariff 2` unless you set `tariff_1_label` and
@@ -125,6 +125,8 @@ packages:
   p1_reader: github://tdebuilt/p1-reader/p1-reader-c3-wifi.yaml@main
   luxembourg: github://tdebuilt/p1-reader/packages/luxembourg.yaml@main
 ```
+
+Then enable the two Luxembourg energy entities in Home Assistant: they are disabled by default.
 
 ## Troubleshooting
 
