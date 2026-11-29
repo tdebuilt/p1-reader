@@ -6,3 +6,11 @@
 
 dsmr:
   decryption_key: !secret dsmr_decryption_key
+
+sensor:
+  - platform: dsmr
+    # Smarty meters keep a single energy register in each direction.
+    energy_delivered_lux:
+      name: Energy consumed (Luxembourg)
+    energy_returned_lux:
+      name: Energy produced (Luxembourg)

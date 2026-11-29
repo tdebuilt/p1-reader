@@ -10,6 +10,9 @@ substitutions:
   # ("low"). The Netherlands: tariff 1 is "low" (dal), tariff 2 is "normal".
   tariff_1_label: tariff 1
   tariff_2_label: tariff 2
+  # Power, voltage and current arrive every second: they are averaged and published at this
+  # interval, to spare the Home Assistant database. Energy registers are published on change.
+  publish_interval: 10s
 
 esphome:
   name: ${name}
@@ -45,21 +48,37 @@ sensor:
     # Power
     power_delivered:
       name: Power consumed
+      filters:
+        - throttle_average: ${publish_interval}
     power_returned:
       name: Power produced
+      filters:
+        - throttle_average: ${publish_interval}
     power_delivered_l1:
       name: Power consumed phase L1
+      filters:
+        - throttle_average: ${publish_interval}
     power_delivered_l2:
       name: Power consumed phase L2
+      filters:
+        - throttle_average: ${publish_interval}
     power_delivered_l3:
       name: Power consumed phase L3
+      filters:
+        - throttle_average: ${publish_interval}
     power_returned_l1:
       name: Power produced phase L1
+      filters:
+        - throttle_average: ${publish_interval}
     power_returned_l2:
       name: Power produced phase L2
+      filters:
+        - throttle_average: ${publish_interval}
     power_returned_l3:
       name: Power produced phase L3
-    # Energy: tariffs (Belgium, the Netherlands) and single register (Luxembourg)
+      filters:
+        - throttle_average: ${publish_interval}
+    # Energy: tariffs (Belgium, the Netherlands). Luxembourg: packages/luxembourg.yaml
     energy_delivered_tariff1:
       name: Energy consumed tariff 1
     energy_delivered_tariff2:
@@ -68,34 +87,56 @@ sensor:
       name: Energy produced tariff 1
     energy_returned_tariff2:
       name: Energy produced tariff 2
-    energy_delivered_lux:
-      name: Energy consumed (Luxembourg)
-    energy_returned_lux:
-      name: Energy produced (Luxembourg)
     # Grid
     voltage_l1:
       name: Voltage phase L1
+      filters:
+        - throttle_average: ${publish_interval}
     voltage_l2:
       name: Voltage phase L2
+      filters:
+        - throttle_average: ${publish_interval}
     voltage_l3:
       name: Voltage phase L3
+      filters:
+        - throttle_average: ${publish_interval}
     current_l1:
       name: Current phase L1
+      filters:
+        - throttle_average: ${publish_interval}
     current_l2:
       name: Current phase L2
+      filters:
+        - throttle_average: ${publish_interval}
     current_l3:
       name: Current phase L3
+      filters:
+        - throttle_average: ${publish_interval}
+    # Not sent by every meter (Belgian Siconia meters omit them): enable them in Home Assistant.
     electricity_failures:
       name: Power failures
+      disabled_by_default: true
     electricity_long_failures:
       name: Long power failures
+      disabled_by_default: true
     # Belgium: limiter, fuse supervision and capacity tariff
+    # Limiter: 99.999 kW and 999.99 A mean no limit, published as unknown.
     electricity_threshold:
       name: Maximum power per phase
+      disabled_by_default: true
+      filters:
+        - lambda: |-
+            return x >= 99.99f ? NAN : x;
     current_fuse_l1:
       name: Maximum current per phase
+      disabled_by_default: true
+      filters:
+        - lambda: |-
+            return x >= 999.9f ? NAN : x;
     active_energy_import_current_average_demand:
       name: Current average demand
+      filters:
+        - throttle_average: ${publish_interval}
     active_energy_import_maximum_demand_running_month:
       name: Maximum demand current month
     # Gas meter on the M-Bus (the Netherlands, Belgium)
@@ -128,6 +169,7 @@ text_sensor:
     p1_version:
       name: DSMR version
       entity_category: diagnostic
+      disabled_by_default: true
     p1_version_be:
       name: DSMR version (Belgium)
       entity_category: diagnostic

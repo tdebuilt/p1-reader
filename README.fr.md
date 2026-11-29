@@ -100,14 +100,21 @@ dans ESPHome si vous voulez changer sa configuration.
 | Groupe | Entités |
 |---|---|
 | Puissance | Consommée, produite, par phase L1 à L3 |
-| Énergie | Consommée et produite par tarif (BE, NL), registre unique (LU) |
+| Énergie | Consommée et produite par tarif (BE, NL) ; registre unique avec le paquet Luxembourg |
 | Réseau | Tension et intensité par phase, coupures, coupures longues |
 | Belgique | Demande moyenne actuelle, demande maximale du mois (tarif capacitaire), puissance et intensité maximales par phase |
 | Gaz | Gaz consommé (NL), gaz consommé (BE) |
 | Autres | Tarif actif, horodatage |
 | Diagnostic | Uptime, version ESPHome, identification et version DSMR, rôle et canal Thread (H2), signal Wi-Fi (C3) |
 
-Une entité que votre compteur n'envoie pas reste inconnue : désactivez-la dans Home Assistant.
+Puissances, tensions, intensités et demande moyenne sont moyennées sur 10 secondes
+(`publish_interval`) : la base de Home Assistant n'est pas écrite chaque seconde. Les index d'énergie
+sont publiés à chaque changement.
+
+Désactivées par défaut, car beaucoup de compteurs ne les envoient pas : coupures, coupures longues,
+puissance et intensité maximales par phase (le limiteur : inconnues quand le compteur n'annonce pas de
+limite), et la version DSMR néerlandaise. Activez-les dans Home Assistant si votre compteur les envoie.
+Toute autre entité que votre compteur n'envoie pas reste inconnue : désactivez-la dans Home Assistant.
 
 **Tarif actif** affiche `tariff 1` ou `tariff 2` tant que `tariff_1_label` et `tariff_2_label` ne
 sont pas réglés. Le tarif 1 est le tarif de jour en Belgique, et le tarif bas aux Pays-Bas.
