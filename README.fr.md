@@ -17,9 +17,11 @@ Deux variantes :
 
 Thread n'a pas de firmware tout prêt : ESPHome intègre les identifiants du réseau Thread au firmware.
 
-**État** : pas encore testé sur un vrai compteur. Essais prévus sur un Sagemcom Siconia XT211 (ORES,
-Belgique), pour les deux variantes. Le gaz, les Pays-Bas et le Luxembourg suivent le composant
-`dsmr` d'ESPHome et la SlimmeLezer, mais personne ne les a encore testés avec ce projet.
+**État** : la variante ESP32-C3 lit un vrai compteur depuis le 7 décembre 2026 : un Sagemcom Siconia
+XT211 triphasé (ORES, Belgique), électricité seule, compilée et mise à jour depuis un tableau de bord
+ESPHome. Pas encore testés : la variante ESP32-H2 sur un compteur, la page d'installation et les mises
+à jour par les releases GitHub. Le gaz, les Pays-Bas et le Luxembourg suivent le composant `dsmr`
+d'ESPHome et la SlimmeLezer, mais personne ne les a encore testés avec ce projet.
 
 ## Matériel
 

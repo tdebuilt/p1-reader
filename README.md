@@ -16,9 +16,11 @@ Two variants:
 
 Thread has no pre-built firmware: ESPHome compiles the Thread network credentials into the firmware.
 
-**Status**: not yet tested on a real meter. Tests planned on a Sagemcom Siconia XT211 (ORES,
-Belgium), for both variants. Gas, the Netherlands and Luxembourg follow the ESPHome `dsmr`
-component and the SlimmeLezer, but no one has tested them with this project yet.
+**Status**: the ESP32-C3 variant has been reading a real meter since December 7, 2026: a three-phase
+Sagemcom Siconia XT211 (ORES, Belgium), electricity only, compiled and updated from an ESPHome
+dashboard. Not tested yet: the ESP32-H2 variant on a meter, the install page and the updates from
+GitHub releases. Gas, the Netherlands and Luxembourg follow the ESPHome `dsmr` component and the
+SlimmeLezer, but no one has tested them with this project yet.
 
 ## What you need
 
