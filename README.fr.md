@@ -17,10 +17,10 @@ Deux variantes :
 
 Thread n'a pas de firmware tout prêt : ESPHome intègre les identifiants du réseau Thread au firmware.
 
-**État** : la variante ESP32-C3 lit un vrai compteur depuis le 7 décembre 2026 : un Sagemcom Siconia
-XT211 triphasé (ORES, Belgique), électricité seule, compilée et mise à jour depuis un tableau de bord
-ESPHome. Pas encore testés : la variante ESP32-H2 sur un compteur, la page d'installation et les mises
-à jour par les releases GitHub. Le gaz, les Pays-Bas et le Luxembourg suivent le composant `dsmr`
+**État** : les deux variantes ont lu un vrai compteur, un Sagemcom Siconia XT211 triphasé (ORES,
+Belgique), électricité seule : l'ESP32-C3 du 7 au 30 décembre 2026, puis l'ESP32-H2, alimentée par le
+seul port P1, routeur du maillage Thread et mise à jour par Thread depuis un tableau de bord ESPHome.
+Pas encore testées : la page d'installation et les mises à jour par les releases GitHub. Le gaz, les Pays-Bas et le Luxembourg suivent le composant `dsmr`
 d'ESPHome et la SlimmeLezer, mais personne ne les a encore testés avec ce projet.
 
 ## Matériel
@@ -55,7 +55,12 @@ et 6.
 Les données vont sur la pastille marquée **RX** sur l'ESP32-H2 (GPIO23), et **20** sur l'ESP32-C3
 (GPIO20). Chaque carte n'a qu'une pastille GND : les broches 3 et 6 du P1 y vont toutes les deux. L'UART inverse le signal : pas de transistor.
 
-Flasher d'abord la carte en USB, câble P1 débranché.
+Sur l'ESP32-H2, RX et 3V3 sont sur des bords opposés : posez la résistance en travers du dos de la
+carte, une patte dans chaque trou, sous gaine thermo pour ne toucher aucune autre pastille, et soudez
+le fil de données sur RX côté composants. Ni fil ni colle sur l'antenne céramique, au bout de la carte.
+
+Flasher d'abord la carte en USB, câble P1 débranché. Ne jamais brancher l'USB et le compteur en même
+temps : les deux alimentent la pastille 5V.
 
 ## Installation
 

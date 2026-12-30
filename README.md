@@ -16,10 +16,10 @@ Two variants:
 
 Thread has no pre-built firmware: ESPHome compiles the Thread network credentials into the firmware.
 
-**Status**: the ESP32-C3 variant has been reading a real meter since December 7, 2026: a three-phase
-Sagemcom Siconia XT211 (ORES, Belgium), electricity only, compiled and updated from an ESPHome
-dashboard. Not tested yet: the ESP32-H2 variant on a meter, the install page and the updates from
-GitHub releases. Gas, the Netherlands and Luxembourg follow the ESPHome `dsmr` component and the
+**Status**: both variants have read a real meter, a three-phase Sagemcom Siconia XT211 (ORES,
+Belgium), electricity only: the ESP32-C3 from December 7 to December 30, 2026, then the ESP32-H2,
+powered by the P1 port alone, routing for the Thread mesh and updated over Thread from an ESPHome
+dashboard. Not tested yet: the install page and the updates from GitHub releases. Gas, the Netherlands and Luxembourg follow the ESPHome `dsmr` component and the
 SlimmeLezer, but no one has tested them with this project yet.
 
 ## What you need
@@ -52,7 +52,12 @@ pin 1 (red probe) and pin 6 (black probe). The two outer wires are pins 1 and 6.
 Data goes to the pad labelled **RX** on the ESP32-H2 (GPIO23), and **20** on the ESP32-C3 (GPIO20).
 Each board has a single GND pad: P1 pins 3 and 6 both go to it. The UART inverts the signal: no transistor needed.
 
-Flash the board over USB first, with the P1 cable unplugged.
+On the ESP32-H2, RX and 3V3 sit on opposite edges: lay the resistor across the back of the board, legs
+through both holes, in heat-shrink so it touches no other pad, and solder the data wire on RX from the
+front. Keep wires and glue off the ceramic antenna at the far end of the board.
+
+Flash the board over USB first, with the P1 cable unplugged. Never connect USB and the meter at the
+same time: both feed the 5V pad.
 
 ## Install
 
