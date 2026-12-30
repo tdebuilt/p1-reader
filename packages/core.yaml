@@ -10,9 +10,15 @@ substitutions:
   # ("low"). The Netherlands: tariff 1 is "low" (dal), tariff 2 is "normal".
   tariff_1_label: tariff 1
   tariff_2_label: tariff 2
-  # Power, voltage and current arrive every second: they are averaged and published at this
-  # interval, to spare the Home Assistant database. Energy registers are published on change.
+  # Power, voltage and current arrive every second: they are averaged over this interval.
   publish_interval: 10s
+  # An averaged value, or an energy register, is published only when it moved by at least this
+  # much since the last value published: Home Assistant then never shows a value further than
+  # that from the meter, and writes nothing while the load is steady. 0 publishes every change.
+  power_delta: "0.02"      # kW (20 W)
+  current_delta: "0.1"     # A
+  voltage_delta: "1"       # V
+  energy_delta: "0.01"     # kWh (10 Wh)
 
 esphome:
   name: ${name}
@@ -50,43 +56,59 @@ sensor:
       name: Power consumed
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${power_delta}
     power_returned:
       name: Power produced
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${power_delta}
     power_delivered_l1:
       name: Power consumed phase L1
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${power_delta}
     power_delivered_l2:
       name: Power consumed phase L2
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${power_delta}
     power_delivered_l3:
       name: Power consumed phase L3
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${power_delta}
     power_returned_l1:
       name: Power produced phase L1
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${power_delta}
     power_returned_l2:
       name: Power produced phase L2
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${power_delta}
     power_returned_l3:
       name: Power produced phase L3
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${power_delta}
     # Energy: tariffs (Belgium, the Netherlands) and single register (Luxembourg)
     energy_delivered_tariff1:
       name: Energy consumed tariff 1
+      filters:
+        - delta: ${energy_delta}
     energy_delivered_tariff2:
       name: Energy consumed tariff 2
+      filters:
+        - delta: ${energy_delta}
     energy_returned_tariff1:
       name: Energy produced tariff 1
+      filters:
+        - delta: ${energy_delta}
     energy_returned_tariff2:
       name: Energy produced tariff 2
+      filters:
+        - delta: ${energy_delta}
     # The dsmr component takes a single sensor block: the Luxembourg registers stay here,
     # disabled by default, and are enabled in Home Assistant by Smarty users.
     energy_delivered_lux:
@@ -100,26 +122,32 @@ sensor:
       name: Voltage phase L1
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${voltage_delta}
     voltage_l2:
       name: Voltage phase L2
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${voltage_delta}
     voltage_l3:
       name: Voltage phase L3
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${voltage_delta}
     current_l1:
       name: Current phase L1
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${current_delta}
     current_l2:
       name: Current phase L2
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${current_delta}
     current_l3:
       name: Current phase L3
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${current_delta}
     # Not sent by every meter (Belgian Siconia meters omit them): enable them in Home Assistant.
     electricity_failures:
       name: Power failures
@@ -145,6 +173,7 @@ sensor:
       name: Current average demand
       filters:
         - throttle_average: ${publish_interval}
+        - delta: ${power_delta}
     active_energy_import_maximum_demand_running_month:
       name: Maximum demand current month
     # Gas meter on the M-Bus (the Netherlands, Belgium)

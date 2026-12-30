@@ -106,8 +106,13 @@ you want to change the configuration.
 | Other | Active tariff, timestamp |
 | Diagnostic | Uptime, ESPHome version, DSMR identification and version, Thread role and channel (H2), Wi-Fi signal (C3) |
 
-Power, voltage, current and average demand are averaged over 10 seconds (`publish_interval`), so
-the Home Assistant database is not written every second. Energy registers are published as they change.
+Power, voltage, current and average demand are averaged over 10 seconds (`publish_interval`). An
+averaged value, or an energy register, is then published only when it moved by at least a set step
+since the last value published: 20 W for power and average demand (`power_delta`), 0.1 A
+(`current_delta`), 1 V (`voltage_delta`), 10 Wh for energy registers (`energy_delta`). Home
+Assistant never shows a value further than that step from the meter, the energy totals stay exact,
+and the database is barely written while the load is steady. Set a step to `"0"` to publish every
+change.
 
 Disabled by default, because many meters do not send them: power failures, long power failures,
 maximum power and current per phase (the limiter: unknown when the meter reports no limit), the

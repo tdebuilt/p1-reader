@@ -110,8 +110,12 @@ dans ESPHome si vous voulez changer sa configuration.
 | Diagnostic | Uptime, version ESPHome, identification et version DSMR, rôle et canal Thread (H2), signal Wi-Fi (C3) |
 
 Puissances, tensions, intensités et demande moyenne sont moyennées sur 10 secondes
-(`publish_interval`) : la base de Home Assistant n'est pas écrite chaque seconde. Les index d'énergie
-sont publiés à chaque changement.
+(`publish_interval`). Une valeur moyennée, ou un index d'énergie, n'est ensuite publiée que si elle a
+bougé d'au moins un pas depuis la dernière valeur publiée : 20 W pour les puissances et la demande
+moyenne (`power_delta`), 0,1 A (`current_delta`), 1 V (`voltage_delta`), 10 Wh pour les index
+(`energy_delta`). Home Assistant n'affiche jamais une valeur plus éloignée du compteur que ce pas, les
+totaux d'énergie restent exacts, et la base n'est presque pas écrite tant que la charge est stable.
+Un pas à `"0"` publie chaque changement.
 
 Désactivées par défaut, car beaucoup de compteurs ne les envoient pas : coupures, coupures longues,
 puissance et intensité maximales par phase (le limiteur : inconnues quand le compteur n'annonce pas de
