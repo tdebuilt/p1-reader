@@ -31,5 +31,5 @@ jobs:
       # builds are combined into a single manifest published under this name.
       # Remove combined-name to publish one manifest per file instead.
       combined-name: p1-reader
-      esphome-version: 2026.11.1
+      esphome-version: 2026.12.3
       #### Modify above here to match your project ####

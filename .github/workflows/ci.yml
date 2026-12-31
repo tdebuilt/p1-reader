@@ -33,6 +33,6 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install ESPHome
-        run: pip install esphome==2026.11.1
+        run: pip install esphome==2026.12.3
       - name: Compile
         run: esphome compile ${{ matrix.config }}
