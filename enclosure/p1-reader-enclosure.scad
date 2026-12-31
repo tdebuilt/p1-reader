@@ -24,11 +24,15 @@ cable_t = 3.2;     // notch depth: a little under the cable thickness, so the li
 /* [USB-C opening, on the end wall opposite the cable] */
 usb_hole = true;
 usb_w = 12.5;      // wide enough for a cable plug overmould
-usb_h = 8;
-usb_z = 7;         // centre height above the floor (mm)
+usb_h = variant == "h2" ? 9 : 8;
+// Centre height above the floor (mm). H2: the board lies on its resistor (about 3 mm),
+// so the USB-C centre sits about 5.6 mm up; the taller opening absorbs the difference.
+usb_z = variant == "h2" ? 6 : 7;
 
 /* [Shell] */
-clear = 0.5;       // play around the board
+// Play around the board, on every side but the floor. H2: 5 mm, room for the wires and the
+// resistor sleeve without measuring the soldered board.
+clear = variant == "h2" ? 5 : 0.5;
 wall = 1.6;
 floor_t = 1.2;
 lid_t = 1.2;
