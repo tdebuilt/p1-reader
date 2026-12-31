@@ -20,6 +20,9 @@ esp32_improv:
 improv_serial:
 
 http_request:
+  # Each read of the firmware download may wait this long. The 4.5 s default failed twice on a weak
+  # Wi-Fi link (-74 dBm, "Error reading data: -28679") before a third try went through.
+  timeout: 15s
 
 ota:
   - platform: http_request
