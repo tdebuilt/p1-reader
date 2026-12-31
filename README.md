@@ -19,7 +19,8 @@ Thread has no pre-built firmware: ESPHome compiles the Thread network credential
 **Status**: both variants have read a real meter, a three-phase Sagemcom Siconia XT211 (ORES,
 Belgium), electricity only: the ESP32-C3 from December 7 to December 30, 2026, then the ESP32-H2,
 powered by the P1 port alone, routing for the Thread mesh and updated over Thread from an ESPHome
-dashboard. Not tested yet: the install page and the updates from GitHub releases. Gas, the Netherlands and Luxembourg follow the ESPHome `dsmr` component and the
+dashboard. The ESP32-C3 has also been flashed from the install page and updated from a GitHub
+release (26.12.1 to 26.12.2) through the Home Assistant update entity. Gas, the Netherlands and Luxembourg follow the ESPHome `dsmr` component and the
 SlimmeLezer, but no one has tested them with this project yet.
 
 ## What you need

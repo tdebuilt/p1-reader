@@ -20,7 +20,8 @@ Thread n'a pas de firmware tout prêt : ESPHome intègre les identifiants du ré
 **État** : les deux variantes ont lu un vrai compteur, un Sagemcom Siconia XT211 triphasé (ORES,
 Belgique), électricité seule : l'ESP32-C3 du 7 au 30 décembre 2026, puis l'ESP32-H2, alimentée par le
 seul port P1, routeur du maillage Thread et mise à jour par Thread depuis un tableau de bord ESPHome.
-Pas encore testées : la page d'installation et les mises à jour par les releases GitHub. Le gaz, les Pays-Bas et le Luxembourg suivent le composant `dsmr`
+L'ESP32-C3 a aussi été flashée depuis la page d'installation et mise à jour depuis une release GitHub
+(26.12.1 vers 26.12.2) par l'entité de mise à jour de Home Assistant. Le gaz, les Pays-Bas et le Luxembourg suivent le composant `dsmr`
 d'ESPHome et la SlimmeLezer, mais personne ne les a encore testés avec ce projet.
 
 ## Matériel
